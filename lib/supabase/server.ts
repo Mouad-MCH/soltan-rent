@@ -1,9 +1,13 @@
 import "server-only"
 import { createServerClient } from "@supabase/ssr"
 import { cookies } from "next/headers"
+import { io } from "next/cache"
 import type { Database } from "@/lib/database.types"
 
 export async function createClient() {
+  // The Supabase client reads the clock (token expiry), so it must run at
+  // request time under Cache Components. io() resolves at once in actions/routes.
+  await io()
   const cookieStore = await cookies()
 
   return createServerClient<Database>(

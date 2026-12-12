@@ -1,5 +1,4 @@
 import "server-only"
-import { io } from "next/cache"
 import { redirect } from "next/navigation"
 import { createClient } from "@/lib/supabase/server"
 
@@ -7,8 +6,6 @@ export type Admin = { id: string; email: string }
 
 /** Verified admin for the current request, or null. */
 export async function getAdmin(): Promise<Admin | null> {
-  // The Supabase client reads the clock (token expiry): render this at request time.
-  await io()
   const supabase = await createClient()
   const { data } = await supabase.auth.getClaims()
   const claims = data?.claims

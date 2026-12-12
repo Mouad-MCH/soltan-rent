@@ -128,3 +128,49 @@
     @apply font-sans;
   }
 }
+/* ---------------------------------------------------------------------------
+   Admin panel theme (matches mockups/admin.html)
+   --------------------------------------------------------------------------- */
+.admin-theme {
+  --background: #f7f7f5;
+  --foreground: #1c1a17;
+  --card: #ffffff;
+  --card-foreground: #1c1a17;
+  --popover: #ffffff;
+  --popover-foreground: #1c1a17;
+  --primary: #141210;
+  --primary-foreground: #ffffff;
+  --secondary: #f2f0ec;
+  --secondary-foreground: #1c1a17;
+  --muted: #f2f0ec;
+  --muted-foreground: #77736b;
+  --accent: #f2f0ec;
+  --accent-foreground: #1c1a17;
+  --border: #e9e7e2;
+  --input: #e9e7e2;
+  --ring: #b8923a;
+  --radius: 0.6rem;
+  --gold: #b8923a;
+  --gold-bg: #fbf5e6;
+  --gold-light: #e4c97f;
+  --noir: #141210;
+  --head: #fbfaf8;
+  font-size: 14px;
+}
+.admin-theme .num {
+  font-family: var(--font-num), sans-serif;
+  font-feature-settings: "tnum";
+  direction: ltr;
+  unicode-bidi: isolate;
+}
+.admin-theme [data-slot="table-head"] {
+  background: var(--head);
+  color: var(--muted-foreground);
+  font-weight: 500;
+  font-size: 12.5px;
+  padding-inline: 18px;
+}
+.admin-theme [data-slot="table-cell"] {
+  padding: 11px 18px;
+  font-size: 13.5px;
+}

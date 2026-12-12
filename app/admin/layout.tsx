@@ -1,7 +1,8 @@
 import type { Metadata } from "next"
-import { Tajawal } from "next/font/google"
+import { Inter, Tajawal } from "next/font/google"
 import { Direction } from "radix-ui"
 import { Toaster } from "@/components/ui/sonner"
+import { TooltipProvider } from "@/components/ui/tooltip"
 import "../globals.css"
 
 const tajawal = Tajawal({
@@ -10,6 +11,8 @@ const tajawal = Tajawal({
   weight: ["400", "500", "700"],
 })
 
+const inter = Inter({ variable: "--font-num", subsets: ["latin"] })
+
 export const metadata: Metadata = {
   title: { default: "لوحة التحكم", template: "%s · لوحة التحكم" },
   robots: { index: false, follow: false },
@@ -17,10 +20,10 @@ export const metadata: Metadata = {
 
 export default function AdminRootLayout({ children }: LayoutProps<"/admin">) {
   return (
-    <html lang="ar" dir="rtl" className={`${tajawal.variable} h-full antialiased`}>
-      <body className="min-h-full bg-muted/40 font-sans">
+    <html lang="ar" dir="rtl" className={`${tajawal.variable} ${inter.variable} h-full antialiased`}>
+      <body className="admin-theme min-h-full bg-background font-sans text-foreground">
         <Direction.Provider dir="rtl">
-          {children}
+          <TooltipProvider>{children}</TooltipProvider>
           <Toaster position="top-center" richColors />
         </Direction.Provider>
       </body>
