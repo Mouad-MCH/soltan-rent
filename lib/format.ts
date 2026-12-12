@@ -40,7 +40,7 @@ export function timeAgoAr(iso: string, now = Date.now()) {
 /** "1 200 DH" */
 export function dh(amount: number | null | undefined) {
   if (amount == null) return "—"
-  return `${amount.toLocaleString("fr-MA").replace(/\u202f|\u00a0/g, " ")} DH`
+  return `${groupThousands(amount)} DH`
 }
 
 /** Moroccan number → wa.me link. 06…/07… → 2126…/2127… */
@@ -78,4 +78,9 @@ export function periodRange(period: Period, today: string): { from: string; to: 
   const first = new Date(Date.UTC(d.getUTCFullYear(), d.getUTCMonth(), 1))
   const last = new Date(Date.UTC(d.getUTCFullYear(), d.getUTCMonth() + 1, 0))
   return { from: iso(first), to: iso(last) }
+}
+
+/** 1300 → "1 300" (space between thousands, like Moroccan price tags) */
+export function groupThousands(n: number) {
+  return String(Math.round(n)).replace(/\B(?=(\d{3})+(?!\d))/g, "\u202F") // narrow no-break space: bidi class CS keeps "1 300" together in RTL
 }

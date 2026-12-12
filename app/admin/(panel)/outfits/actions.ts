@@ -1,6 +1,7 @@
 "use server"
 
-import { refresh } from "next/cache"
+import { refresh, updateTag } from "next/cache"
+import { CATALOGUE_TAG } from "@/lib/catalog"
 import { redirect } from "next/navigation"
 import { requireAdmin } from "@/lib/auth"
 import { createClient } from "@/lib/supabase/server"
@@ -73,7 +74,8 @@ export async function saveOutfit(_prev: ActionState, formData: FormData): Promis
   if (id) {
     const { error } = await supabase.from("outfits").update(row).eq("id", id)
     if (error) return { error: "تعذر الحفظ. حاول مرة أخرى." }
-    refresh()
+    updateTag(CATALOGUE_TAG)
+  refresh()
     return { success: "تم الحفظ." }
   }
 
@@ -88,6 +90,7 @@ export async function saveOutfit(_prev: ActionState, formData: FormData): Promis
   }
   if (!newId) return { error: "تعذر إنشاء رابط فريد لهذا الاسم. غيّر الاسم قليلاً." }
 
+  updateTag(CATALOGUE_TAG)
   redirect(`/admin/outfits/${newId}?created=1`)
 }
 
@@ -97,6 +100,7 @@ export async function setPublished(id: string, published: boolean): Promise<Resu
   const supabase = await createClient()
   const { error } = await supabase.from("outfits").update({ published }).eq("id", id)
   if (error) return { error: "تعذر تغيير الحالة." }
+  updateTag(CATALOGUE_TAG)
   refresh()
   return {}
 }
@@ -121,6 +125,7 @@ export async function deleteOutfit(id: string): Promise<Result> {
   }
   if (photos?.length) await supabase.storage.from(PHOTO_BUCKET).remove(photos.map((p) => p.path))
 
+  updateTag(CATALOGUE_TAG)
   redirect("/admin/outfits")
 }
 
@@ -144,6 +149,7 @@ export async function addPhoto(outfitId: string, path: string): Promise<Result> 
     await supabase.storage.from(PHOTO_BUCKET).remove([path])
     return { error: "تعذر حفظ الصورة." }
   }
+  updateTag(CATALOGUE_TAG)
   refresh()
   return {}
 }
@@ -155,6 +161,7 @@ export async function deletePhoto(photoId: string): Promise<Result> {
   const { data, error } = await supabase.from("outfit_photos").delete().eq("id", photoId).select("path").single()
   if (error || !data) return { error: "تعذر حذف الصورة." }
   await supabase.storage.from(PHOTO_BUCKET).remove([data.path])
+  updateTag(CATALOGUE_TAG)
   refresh()
   return {}
 }
@@ -169,6 +176,7 @@ export async function reorderPhotos(outfitId: string, orderedIds: string[]): Pro
     ),
   )
   if (results.some((r) => r.error)) return { error: "تعذر حفظ الترتيب." }
+  updateTag(CATALOGUE_TAG)
   refresh()
   return {}
 }
@@ -192,6 +200,7 @@ export async function addPieces(_prev: ActionState, formData: FormData): Promise
   const rows = Array.from({ length: count }, () => ({ outfit_id: outfitId, size, label }))
   const { error } = await supabase.from("pieces").insert(rows)
   if (error) return { error: "تعذر إضافة القطع." }
+  updateTag(CATALOGUE_TAG)
   refresh()
   return { success: count === 1 ? "تمت إضافة القطعة." : `تمت إضافة ${count} قطع.` }
 }
@@ -202,6 +211,7 @@ export async function setPieceActive(pieceId: string, active: boolean): Promise<
   const supabase = await createClient()
   const { error } = await supabase.from("pieces").update({ active }).eq("id", pieceId)
   if (error) return { error: "تعذر تغيير الحالة." }
+  updateTag(CATALOGUE_TAG)
   refresh()
   return {}
 }
@@ -215,6 +225,7 @@ export async function deletePiece(pieceId: string): Promise<Result> {
     if (error.code === "23503") return { error: "هذه القطعة مرتبطة بطلبات. أوقفها بدل حذفها." }
     return { error: "تعذر الحذف." }
   }
+  updateTag(CATALOGUE_TAG)
   refresh()
   return {}
 }

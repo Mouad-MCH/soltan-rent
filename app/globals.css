@@ -174,3 +174,41 @@
   padding: 11px 18px;
   font-size: 13.5px;
 }
+
+/* ---------------------------------------------------------------------------
+   Public site palette (matches mockups/home.html)
+   --------------------------------------------------------------------------- */
+@theme {
+  --color-noir: #0e0d0b;
+  --color-noir-2: #181612;
+  --color-noir-3: #24211b;
+  --color-or: #c9a54c;
+  --color-or-clair: #e4c97f;
+  --color-or-sombre: #9c7e33;
+  --color-ivoire: #f7f2e8;
+  --color-ivoire-2: #eee5d3;
+  --color-texte: #26221c;
+  --color-sourd: #776e60;
+  --color-whatsapp: #25d366;
+}
+@theme inline {
+  --font-display: var(--font-display-face);
+}
+
+/* Public site fonts: Playfair + Inter (FR), El Messiri + Tajawal (AR) */
+.site-fr {
+  --font-display-face: var(--font-display-fr);
+  --font-sans: var(--font-sans-fr);
+}
+.site-ar {
+  --font-display-face: var(--font-display-ar);
+  --font-sans: var(--font-sans-ar);
+}
+
+/* Public site scale unit: 1px at the mockup's 1440px width, shrinking with the window down to
+   0.75px (~1080px wide), so large titles, photos and spacing keep the mockup's proportions on
+   laptops instead of filling the screen. Use as calc(74*var(--u)). Body text stays fixed. */
+.site-fr,
+.site-ar {
+  --u: clamp(0.75px, 100vw / 1440, 1px);
+}

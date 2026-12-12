@@ -5,6 +5,17 @@ import { NextResponse, type NextRequest } from "next/server"
 const PUBLIC_ADMIN_PATHS = ["/admin/login", "/admin/forgot-password", "/admin/auth/confirm"]
 
 export async function proxy(request: NextRequest) {
+  // Public site: every page lives under /fr or /ar. Anything else ("/", "/collections", …)
+  // goes to the same path in the browser's language. No session work needed.
+  const path = request.nextUrl.pathname
+  if (path !== "/admin" && !path.startsWith("/admin/")) {
+    if (/^\/(fr|ar)(\/|$)/.test(path)) return NextResponse.next()
+    const prefersArabic = /^\s*ar\b/i.test(request.headers.get("accept-language") ?? "")
+    const url = request.nextUrl.clone()
+    url.pathname = `/${prefersArabic ? "ar" : "fr"}${path === "/" ? "" : path}`
+    return NextResponse.redirect(url)
+  }
+
   let response = NextResponse.next({ request })
   let cacheHeaders: Record<string, string> = {}
 
@@ -63,5 +74,8 @@ function redirectKeepingSession(url: URL, from: NextResponse, headers: Record<st
 }
 
 export const config = {
-  matcher: ["/admin", "/admin/:path*"],
+  matcher: [
+    // Everything except Next internals and files with an extension (images, icons, …)
+    "/((?!_next/|.*\\.[a-zA-Z0-9]+$).*)",
+  ],
 }
