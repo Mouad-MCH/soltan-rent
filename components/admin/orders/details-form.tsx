@@ -1,6 +1,6 @@
 "use client"
 
-import { useActionState, useEffect } from "react"
+import { startTransition, useActionState, useEffect } from "react"
 import { toast } from "sonner"
 import { updateOrderDetails, type DetailsState } from "@/app/admin/(panel)/orders/actions"
 import { FormMessage } from "@/components/admin/form-message"
@@ -25,13 +25,20 @@ type Values = {
 export function DetailsForm({ order, suggested }: { order: Values; suggested: { price: number | null; deposit: number | null } }) {
   const [state, action, pending] = useActionState<DetailsState, FormData>(updateOrderDetails, {})
 
+  // Submit by hand so React doesn't reset the fields when the server returns an error.
+  const submit = (e: React.FormEvent<HTMLFormElement>) => {
+    e.preventDefault()
+    const data = new FormData(e.currentTarget)
+    startTransition(() => action(data))
+  }
+
   useEffect(() => {
     if (state.ok) toast.success("تم حفظ التغييرات.")
   }, [state])
 
   return (
     // key: after a save the server values come back as the new defaults.
-    <form action={action} className="grid gap-5" key={JSON.stringify(order)}>
+    <form onSubmit={submit} className="grid gap-5" key={JSON.stringify(order)}>
       <input type="hidden" name="id" value={order.id} />
       {state.error && (
         <div className="grid gap-1">

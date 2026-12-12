@@ -208,7 +208,7 @@ function NewOrderRow({ order: o, now }: { order: OrderRow; now: number }) {
       </div>
       <NewOrderActions
         id={o.id}
-        whatsapp={whatsappUrl(o.phone, `السلام عليكم ${o.customer_name}، بخصوص طلبك رقم ${o.number} عند دار السلطان`)}
+        whatsapp={whatsappUrl(o.phone, `السلام عليكم ${o.customer_name}، بخصوص الطلب ديالكم رقم #${o.number}.`)}
       />
     </div>
   )
