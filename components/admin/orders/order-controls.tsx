@@ -54,7 +54,8 @@ const DONE: Record<OrderStatus, string> = {
   cancelled: "تم إلغاء الطلب.",
 }
 
-export function StatusActions({ id, status }: { id: string; status: OrderStatus }) {
+/** `row`: buttons side by side on a grey track (calendar panel); default: stacked full-width buttons. */
+export function StatusActions({ id, status, row = false }: { id: string; status: OrderStatus; row?: boolean }) {
   const [pending, start] = useTransition()
   const [blocked, setBlocked] = useState<{ to: OrderStatus; issues: OrderIssue[] } | null>(null)
 
@@ -71,12 +72,12 @@ export function StatusActions({ id, status }: { id: string; status: OrderStatus 
 
   return (
     <>
-      <div className="grid gap-2">
+      <div className={row ? "grid auto-cols-fr grid-flow-col gap-1 rounded-xl bg-muted p-1" : "grid gap-2"}>
         {ACTIONS[status].map((a) => (
           <Button
             key={a.to}
-            variant={a.primary ? "default" : "outline"}
-            className={cn("w-full", a.danger && "text-destructive")}
+            variant={a.primary ? "default" : row ? "ghost" : "outline"}
+            className={cn("w-full", row && "h-10 rounded-lg", a.danger && "text-destructive")}
             disabled={pending}
             onClick={() => move(a.to)}
           >

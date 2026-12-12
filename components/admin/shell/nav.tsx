@@ -12,7 +12,7 @@ export const NAV_ITEMS: NavItem[] = [
   { href: "/admin/orders", label: "الطلبات", icon: Inbox, badge: "orders" },
   { href: "/admin/outfits", label: "الملابس", icon: Shirt },
   { href: "/admin/packs", label: "الباقات", icon: Gift },
-  { href: "/admin/calendar", label: "الرزنامة", icon: CalendarDays, soon: true },
+  { href: "/admin/calendar", label: "الرزنامة", icon: CalendarDays },
   { href: "/admin/settings", label: "الإعدادات", icon: Settings },
 ]
 

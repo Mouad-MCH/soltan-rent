@@ -203,3 +203,36 @@ export async function getOrder(id: string, today: string) {
 }
 
 export type OrderDetail = NonNullable<Awaited<ReturnType<typeof getOrder>>>
+
+export type CalendarKind = "pickup" | "wedding" | "return"
+export type CalendarEvent = { kind: CalendarKind; order: OrderRow }
+
+/**
+ * Pickups, weddings and returns between `from` and `to` (inclusive), by day. Cancelled orders are left out.
+ * An order's dates are pickup ≤ wedding ≤ return, so every order with an event in range overlaps it.
+ */
+export async function getCalendar(from: string, to: string) {
+  const supabase = await createClient()
+  const { data, error } = await supabase
+    .from("orders")
+    .select(ORDER_SELECT)
+    .neq("status", "cancelled")
+    .lte("pickup_date", to)
+    .gte("return_date", from)
+    .order("number")
+  if (error) throw error
+
+  const days = new Map<string, CalendarEvent[]>()
+  const add = (day: string, kind: CalendarKind, order: OrderRow) => {
+    if (day < from || day > to) return
+    days.set(day, [...(days.get(day) ?? []), { kind, order }])
+  }
+  for (const o of (data as unknown as RawOrder[]).map(shape)) {
+    add(o.pickup_date, "pickup", o)
+    add(o.wedding_date, "wedding", o)
+    add(o.return_date, "return", o)
+  }
+  const rank: Record<CalendarKind, number> = { pickup: 0, wedding: 1, return: 2 }
+  for (const list of days.values()) list.sort((a, b) => rank[a.kind] - rank[b.kind] || a.order.number - b.order.number)
+  return days
+}
