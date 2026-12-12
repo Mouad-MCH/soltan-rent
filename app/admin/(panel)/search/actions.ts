@@ -1,6 +1,7 @@
 "use server"
 
 import { requireAdmin } from "@/lib/auth"
+import { orderSearch } from "@/lib/orders"
 import { createClient } from "@/lib/supabase/server"
 
 export type SearchResult = {
@@ -10,20 +11,16 @@ export type SearchResult = {
 
 export async function searchAdmin(query: string): Promise<SearchResult> {
   await requireAdmin()
-  // Keep only characters that are safe inside a PostgREST or() filter.
-  const q = query.replace(/[,()%*\\:"']/g, " ").trim().slice(0, 60)
-  if (q.length < 2 && !/^\d+$/.test(q)) return { orders: [], outfits: [] }
+  const search = orderSearch(query)
+  if (!search) return { orders: [], outfits: [] }
+  const { q, filter } = search
 
   const supabase = await createClient()
-  const number = q.replace(/^#/, "")
-  const orderFilter = [`customer_name.ilike.%${q}%`, `phone.ilike.%${q.replace(/\s/g, "")}%`]
-  if (/^\d{1,9}$/.test(number)) orderFilter.push(`number.eq.${number}`)
-
   const [orders, outfits] = await Promise.all([
     supabase
       .from("orders")
       .select("id, number, customer_name, phone, status")
-      .or(orderFilter.join(","))
+      .or(filter)
       .order("created_at", { ascending: false })
       .limit(6),
     supabase

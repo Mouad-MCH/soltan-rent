@@ -1,5 +1,6 @@
 "use client"
 
+import Link from "next/link"
 import { useState } from "react"
 import { StatusBadge } from "@/components/admin/status-badge"
 import { Table, TableBody, TableCell, TableHead, TableHeader, TableRow } from "@/components/ui/table"
@@ -71,8 +72,10 @@ export function LatestOrders({ orders }: { orders: LatestOrder[] }) {
           </TableHeader>
           <TableBody>
             {rows.map((o) => (
-              <TableRow key={o.id}>
-                <TableCell><span className="num">#{o.number}</span></TableCell>
+              <TableRow key={o.id} className="relative cursor-pointer">
+                <TableCell>
+                  <Link href={`/admin/orders/${o.id}`} className="num after:absolute after:inset-0">#{o.number}</Link>
+                </TableCell>
                 <TableCell>{o.customer_name}</TableCell>
                 <TableCell>
                   <div className="flex items-center gap-2.5">

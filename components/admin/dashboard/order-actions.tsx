@@ -1,9 +1,11 @@
 "use client"
 
+import { useRouter } from "next/navigation"
 import { useTransition } from "react"
 import { MessageCircle } from "lucide-react"
 import { toast } from "sonner"
 import { setOrderStatus } from "@/app/admin/(panel)/orders/actions"
+import { toastIssues } from "@/components/admin/orders/order-controls"
 import { cn } from "@/lib/utils"
 
 const btn =
@@ -11,10 +13,12 @@ const btn =
 
 export function NewOrderActions({ id, whatsapp }: { id: string; whatsapp: string }) {
   const [pending, start] = useTransition()
+  const router = useRouter()
   const set = (status: "confirmed" | "cancelled") =>
     start(async () => {
-      const { error } = await setOrderStatus(id, status)
+      const { error, issues } = await setOrderStatus(id, status)
       if (error) toast.error(error)
+      else if (issues) toastIssues(id, issues, router.push)
       else toast.success(status === "confirmed" ? "تم قبول الطلب." : "تم رفض الطلب.")
     })
 
@@ -49,6 +53,7 @@ export function TodayCheck({
   kind: "pickup" | "return"
 }) {
   const [pending, start] = useTransition()
+  const router = useRouter()
   const next = kind === "pickup" ? (done ? "confirmed" : "out") : done ? "out" : "returned"
   return (
     <button
@@ -59,8 +64,9 @@ export function TodayCheck({
       disabled={pending}
       onClick={() =>
         start(async () => {
-          const { error } = await setOrderStatus(id, next)
+          const { error, issues } = await setOrderStatus(id, next)
           if (error) toast.error(error)
+          else if (issues) toastIssues(id, issues, router.push)
         })
       }
       className={cn(

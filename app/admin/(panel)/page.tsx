@@ -192,7 +192,7 @@ function NewOrderRow({ order: o, now }: { order: OrderRow; now: number }) {
     <div className="flex items-center gap-3 border-b px-[18px] py-3 last:border-b-0">
       <Thumb url={o.thumbUrl} className="h-[52px] w-11 rounded-lg" />
       <div className="min-w-0 flex-1">
-        <b className="text-sm">{o.customer_name}</b>{" "}
+        <Link href={`/admin/orders/${o.id}`} className="text-sm font-bold hover:underline">{o.customer_name}</Link>{" "}
         <span className="text-[11.5px] text-muted-foreground">· {timeAgoAr(o.created_at, now)}</span>
         <div className="mt-[3px] flex flex-wrap gap-3 text-[12.5px] text-muted-foreground">
           <span className="flex items-center gap-1">
