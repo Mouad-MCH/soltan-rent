@@ -8,7 +8,8 @@
     "start": "next start",
     "lint": "eslint",
     "db:types": "supabase gen types --remote --lang typescript --schema public > lib/database.types.ts",
-    "db:push": "supabase db push --remote"
+    "db:push": "supabase db push --remote",
+    "db:seed": "node --env-file=.env.local scripts/seed-demo.mjs"
   },
   "dependencies": {
     "@supabase/ssr": "^0.12.7",
