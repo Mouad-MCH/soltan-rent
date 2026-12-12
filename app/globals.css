@@ -4,6 +4,17 @@
 
 @custom-variant dark (&:is(.dark *));
 
+/* Admin sidebar: `collapsed:` applies on large screens when the sidebar shows icons only
+   (html[data-sidebar=collapsed]); `drawer-open:` when the small-screen drawer is open. */
+@custom-variant collapsed {
+  @media (width >= 64rem) {
+    &:where([data-sidebar="collapsed"] *) {
+      @slot;
+    }
+  }
+}
+@custom-variant drawer-open (&:where([data-drawer="open"] *));
+
 @theme inline {
   --color-background: var(--background);
   --color-foreground: var(--foreground);
@@ -163,6 +174,12 @@
   direction: ltr;
   unicode-bidi: isolate;
 }
+/* A number pushed to the end of an RTL row: its own `direction: ltr` would flip `ms-auto` to the
+   wrong side, so push from the page's start instead. */
+.admin-theme .num.ms-auto {
+  margin-inline-start: 0;
+  margin-inline-end: auto;
+}
 .admin-theme [data-slot="table-head"] {
   background: var(--head);
   color: var(--muted-foreground);
@@ -211,4 +228,11 @@
 .site-fr,
 .site-ar {
   --u: clamp(0.75px, 100vw / 1440, 1px);
+}
+/* Phones and small tablets: one smaller fixed step, the layouts stack there. */
+@media (width < 48rem) {
+  .site-fr,
+  .site-ar {
+    --u: 0.6px;
+  }
 }

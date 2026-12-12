@@ -4,6 +4,7 @@ import Link from "next/link"
 import { usePathname } from "next/navigation"
 import { CalendarDays, Gift, Inbox, LayoutDashboard, Settings, Shirt, type LucideIcon } from "lucide-react"
 import { cn } from "@/lib/utils"
+import { Tooltip, TooltipContent, TooltipTrigger } from "@/components/ui/tooltip"
 
 type NavItem = { href: string; label: string; icon: LucideIcon; badge?: "orders"; soon?: boolean }
 
@@ -33,26 +34,33 @@ export function NavList({ pathname, newOrders }: { pathname?: string; newOrders?
       {NAV_ITEMS.map((item) => {
         const active = isActive(item.href, pathname)
         return (
-          <Link
-            key={item.href}
-            href={item.href}
-            aria-current={active ? "page" : undefined}
-            className={cn(
-              "flex items-center gap-[11px] rounded-lg px-2.5 py-[9px] text-[14.5px] text-[#3D3A35] transition-colors hover:bg-muted",
-              active && "bg-muted font-bold text-foreground",
-            )}
-          >
-            <item.icon className={cn("size-[18px] stroke-[1.75]", active && "text-[var(--gold)]")} />
-            {item.label}
-            {item.badge === "orders" && !!newOrders && (
-              <span className="num ms-auto rounded-full bg-[var(--noir)] px-2 py-px text-[11px] text-white">
-                {newOrders}
-              </span>
-            )}
-            {item.soon && (
-              <span className="ms-auto rounded-full border px-2 text-[11px] text-muted-foreground">قريباً</span>
-            )}
-          </Link>
+          <Tooltip key={item.href}>
+            <TooltipTrigger asChild>
+              <Link
+                href={item.href}
+                aria-current={active ? "page" : undefined}
+                className={cn(
+                  "relative flex items-center gap-[11px] rounded-lg px-2.5 py-[9px] text-[14.5px] whitespace-nowrap text-[#3D3A35] transition-colors hover:bg-muted collapsed:justify-center collapsed:px-0",
+                  active && "bg-muted font-bold text-foreground",
+                )}
+              >
+                <item.icon className={cn("size-[18px] shrink-0 stroke-[1.75]", active && "text-[var(--gold)]")} />
+                <span className="collapsed:sr-only">{item.label}</span>
+                {item.badge === "orders" && !!newOrders && (
+                  <span className="num ms-auto rounded-full bg-[var(--noir)] px-2 py-px text-[11px] text-white collapsed:absolute collapsed:top-1 collapsed:end-1.5 collapsed:ms-0 collapsed:px-1.5 collapsed:text-[10px]">
+                    {newOrders}
+                  </span>
+                )}
+                {item.soon && (
+                  <span className="ms-auto rounded-full border px-2 text-[11px] text-muted-foreground collapsed:hidden">قريباً</span>
+                )}
+              </Link>
+            </TooltipTrigger>
+            {/* Only shown when the sidebar is icons-only. */}
+            <TooltipContent side="left" className="hidden collapsed:inline-flex">
+              {item.label}
+            </TooltipContent>
+          </Tooltip>
         )
       })}
     </nav>
@@ -63,5 +71,5 @@ export function NavList({ pathname, newOrders }: { pathname?: string; newOrders?
 export function PageTitle() {
   const pathname = usePathname()
   const item = [...NAV_ITEMS].reverse().find((i) => isActive(i.href, pathname))
-  return <h1 className="text-lg font-bold">{item?.label ?? "لوحة التحكم"}</h1>
+  return <h1 className="truncate text-lg font-bold">{item?.label ?? "لوحة التحكم"}</h1>
 }

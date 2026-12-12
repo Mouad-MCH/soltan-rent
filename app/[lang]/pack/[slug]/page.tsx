@@ -48,14 +48,14 @@ export default async function PackPage({ params }: PageProps<"/[lang]/pack/[slug
       ))}
       booking={
         <>
-          <h2 className="mb-4 font-display text-[length:calc(28*var(--u))] font-semibold">{t.booking.titlePack}</h2>
+          <h2 className="mb-4 font-display text-[22px] sm:text-[length:calc(28*var(--u))] font-semibold">{t.booking.titlePack}</h2>
           <BookingForm kind="pack" id={pack.id} sizes={pack.sizes} t={t.booking} window={range} />
         </>
       }
     >
-      <section className="bg-ivoire-2 py-20">
+      <section className="bg-ivoire-2 py-12 md:py-20">
         <Wrap>
-          <h2 className="mb-10 font-display text-[length:calc(36*var(--u))] font-semibold">{t.packs.includes}</h2>
+          <h2 className="mb-6 font-display md:mb-10 text-[length:calc(36*var(--u))] font-semibold">{t.packs.includes}</h2>
           <OutfitGrid outfits={pack.outfits} lang={lang} t={t} />
         </Wrap>
       </section>

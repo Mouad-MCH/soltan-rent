@@ -47,15 +47,15 @@ export default async function OutfitPage({ params }: PageProps<"/[lang]/tenue/[s
       includes={pick(outfit, "includes", lang)}
       booking={
         <>
-          <h2 className="mb-4 font-display text-[length:calc(28*var(--u))] font-semibold">{t.booking.title}</h2>
+          <h2 className="mb-4 font-display text-[22px] sm:text-[length:calc(28*var(--u))] font-semibold">{t.booking.title}</h2>
           <BookingForm kind="outfit" id={outfit.id} sizes={outfit.sizes} t={t.booking} window={range} />
         </>
       }
     >
       {more.length > 0 && (
-        <section className="bg-ivoire-2 py-20">
+        <section className="bg-ivoire-2 py-12 md:py-20">
           <Wrap>
-            <h2 className="mb-10 font-display text-[length:calc(36*var(--u))] font-semibold">{t.outfit.similar}</h2>
+            <h2 className="mb-6 font-display md:mb-10 text-[length:calc(36*var(--u))] font-semibold">{t.outfit.similar}</h2>
             <OutfitGrid outfits={more.slice(0, 4)} lang={lang} t={t} />
           </Wrap>
         </section>

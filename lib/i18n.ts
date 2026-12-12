@@ -38,6 +38,7 @@ const fr = {
     gallery: "Galerie",
     contact: "Contact",
     otherLang: "عربي",
+    menu: "Menu",
   },
   common: {
     whatsapp: "WhatsApp",
@@ -171,6 +172,7 @@ const ar: Dictionary = {
     gallery: "المعرض",
     contact: "اتصل بنا",
     otherLang: "Français",
+    menu: "القائمة",
   },
   common: {
     whatsapp: "واتساب",

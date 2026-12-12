@@ -6,7 +6,7 @@ import type { Shop } from "@/lib/site"
 export function SiteFooter({ lang, t, shop }: { lang: Locale; t: Dictionary; shop: Shop }) {
   return (
     <footer className="bg-[#080807] text-[13px] text-ivoire/50">
-      <div className="mx-auto flex w-full max-w-[1200px] justify-between px-6 py-[26px]">
+      <div className="mx-auto flex w-full max-w-[1200px] flex-col items-center gap-3 px-6 py-[26px] text-center sm:flex-row sm:justify-between sm:text-start">
         <span>
           © <Year /> {shop.name} — {t.footer.rights}
         </span>

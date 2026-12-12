@@ -7,7 +7,7 @@ import { pick, type Dictionary, type Locale } from "@/lib/i18n"
 import type { PublicOutfit } from "@/lib/catalog"
 
 export function Wrap({ className, children }: { className?: string; children: React.ReactNode }) {
-  return <div className={cn("mx-auto w-full max-w-[1200px] px-6", className)}>{children}</div>
+  return <div className={cn("mx-auto w-full max-w-[1200px] px-5 sm:px-6", className)}>{children}</div>
 }
 
 export function Kicker({ children, className }: { children: React.ReactNode; className?: string }) {
@@ -26,7 +26,7 @@ export function SectionHead({
   dark?: boolean
 }) {
   return (
-    <div className="mb-12 flex items-end justify-between gap-10">
+    <div className="mb-8 flex flex-col gap-4 md:mb-12 md:flex-row md:items-end md:justify-between md:gap-10">
       <div>
         <Kicker>{kicker}</Kicker>
         <h2 className="mt-3.5 max-w-[640px] font-display text-[length:calc(46*var(--u))] leading-[1.1] font-semibold">{title}</h2>
@@ -54,7 +54,7 @@ export function OutfitCard({ outfit, lang, t }: { outfit: PublicOutfit; lang: Lo
             src={outfit.photos[0]}
             alt={pick(outfit, "name", lang)}
             fill
-            sizes="(min-width: 1200px) 280px, 25vw"
+            sizes="(min-width: 1200px) 280px, (min-width: 1024px) 25vw, (min-width: 640px) 33vw, 50vw"
             className="object-cover transition-transform duration-500 group-hover:scale-[1.04]"
           />
         )}
@@ -64,9 +64,9 @@ export function OutfitCard({ outfit, lang, t }: { outfit: PublicOutfit; lang: Lo
           </span>
         )}
       </div>
-      <div className="mt-4 flex items-start justify-between gap-3">
-        <h3 className="font-display text-xl leading-snug font-semibold">{pick(outfit, "name", lang)}</h3>
-        <span className="shrink-0 pt-1 text-sm whitespace-nowrap text-or-sombre">
+      <div className="mt-3 flex flex-col items-start justify-between gap-1 sm:mt-4 sm:flex-row sm:gap-3">
+        <h3 className="font-display text-base leading-snug font-semibold sm:text-xl">{pick(outfit, "name", lang)}</h3>
+        <span className="shrink-0 text-[13px] whitespace-nowrap text-or-sombre sm:pt-1 sm:text-sm">
           {outfit.price != null ? (
             <>
               <small className="text-sourd">{t.common.from} </small>
@@ -83,7 +83,7 @@ export function OutfitCard({ outfit, lang, t }: { outfit: PublicOutfit; lang: Lo
 
 export function OutfitGrid({ outfits, lang, t }: { outfits: PublicOutfit[]; lang: Locale; t: Dictionary }) {
   return (
-    <div className="grid grid-cols-4 gap-x-[22px] gap-y-12">
+    <div className="grid grid-cols-2 gap-x-3.5 gap-y-8 sm:grid-cols-3 sm:gap-x-[22px] sm:gap-y-12 lg:grid-cols-4">
       {outfits.map((o) => (
         <OutfitCard key={o.id} outfit={o} lang={lang} t={t} />
       ))}

@@ -74,7 +74,7 @@ async function Orders({ searchParams }: { searchParams: PageProps<"/admin/orders
           ))}
         </nav>
 
-        <div className="ms-auto flex items-center gap-2">
+        <div className="flex w-full flex-wrap items-center gap-2 lg:ms-auto lg:w-auto">
           <div className="flex rounded-lg border p-0.5">
             {WHEN.map((w) => (
               <Link
@@ -87,7 +87,7 @@ async function Orders({ searchParams }: { searchParams: PageProps<"/admin/orders
               </Link>
             ))}
           </div>
-          <form action="/admin/orders" className="relative">
+          <form action="/admin/orders" className="relative min-w-0 flex-1 lg:flex-none">
             {query.status !== "all" && <input type="hidden" name="status" value={query.status} />}
             {query.when !== "all" && <input type="hidden" name="when" value={query.when} />}
             <Search className="pointer-events-none absolute top-1/2 start-2.5 size-4 -translate-y-1/2 text-muted-foreground" />
@@ -95,7 +95,7 @@ async function Orders({ searchParams }: { searchParams: PageProps<"/admin/orders
               name="q"
               defaultValue={query.q}
               placeholder="اسم، هاتف أو رقم الطلب"
-              className="h-8 w-60 rounded-lg border bg-background ps-8 pe-2.5 text-[13px] outline-none focus:border-foreground/30"
+              className="h-8 w-full rounded-lg border bg-background ps-8 pe-2.5 text-[13px] outline-none focus:border-foreground/30 lg:w-60"
             />
           </form>
         </div>

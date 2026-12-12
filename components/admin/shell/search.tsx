@@ -58,11 +58,12 @@ export function AdminSearch() {
       <button
         type="button"
         onClick={() => setOpen(true)}
-        className="flex h-[38px] w-[300px] items-center gap-2 rounded-[9px] border bg-background px-3 text-muted-foreground hover:border-foreground/20"
+        aria-label="بحث"
+        className="flex h-[38px] items-center gap-2 rounded-[9px] border bg-background px-[9px] text-muted-foreground hover:border-foreground/20 md:w-[220px] md:px-3 xl:w-[300px]"
       >
-        <Search className="size-[18px] stroke-[1.75]" />
-        ابحث عن زبون أو لباس…
-        <kbd className="num ms-auto rounded border bg-card px-[5px] text-[11px]">⌘K</kbd>
+        <Search className="size-[18px] shrink-0 stroke-[1.75]" />
+        <span className="hidden truncate md:inline">ابحث عن زبون أو لباس…</span>
+        <kbd className="num ms-auto hidden rounded border bg-card px-[5px] text-[11px] xl:inline">⌘K</kbd>
       </button>
 
       <CommandDialog open={open} onOpenChange={setOpen} title="بحث" description="ابحث عن زبون أو لباس">

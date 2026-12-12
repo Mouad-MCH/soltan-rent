@@ -23,7 +23,7 @@ export function NewOrderActions({ id, whatsapp }: { id: string; whatsapp: string
     })
 
   return (
-    <div className="flex gap-1.5">
+    <div className="ms-auto flex gap-1.5">
       <a href={whatsapp} target="_blank" rel="noreferrer" title="واتساب" aria-label="واتساب" className={cn(btn, "w-8 px-0 text-[#1a9e4b]")}>
         <MessageCircle className="size-4" />
       </a>

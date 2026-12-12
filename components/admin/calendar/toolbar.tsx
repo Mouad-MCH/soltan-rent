@@ -33,7 +33,7 @@ export function CalendarToolbar({ state, today, range }: { state: CalState; toda
   const router = useRouter()
 
   return (
-    <div className="flex flex-wrap items-center gap-2.5 border-b px-[18px] py-3.5">
+    <div className="flex flex-wrap items-center gap-2.5 border-b px-4 py-3.5 sm:px-[18px]">
       <SearchBox state={state} />
 
       <Button variant="outline" asChild>
@@ -104,7 +104,7 @@ function SearchBox({ state }: { state: CalState }) {
   }, [value, router])
 
   return (
-    <div className="relative w-full max-w-[320px]">
+    <div className="relative w-full sm:max-w-[320px]">
       <Search className="pointer-events-none absolute top-1/2 start-3 size-4 -translate-y-1/2 text-muted-foreground" />
       <input
         value={value}
@@ -124,12 +124,20 @@ function SearchBox({ state }: { state: CalState }) {
 /** The shown range as a button; opens a small month to jump to any week. */
 function WeekPicker({ state, today, label }: { state: CalState; today: string; label: string }) {
   const router = useRouter()
+  const [open, setOpen] = useState(false)
   const [month, setMonth] = useState(state.date.slice(0, 7))
   const { weeks } = monthWeeks(month)
   const current = weekStart(state.date)
 
   return (
-    <DropdownMenu dir="rtl" onOpenChange={(open) => open && setMonth(state.date.slice(0, 7))}>
+    <DropdownMenu
+      dir="rtl"
+      open={open}
+      onOpenChange={(o) => {
+        setOpen(o)
+        if (o) setMonth(state.date.slice(0, 7))
+      }}
+    >
       <DropdownMenuTrigger asChild>
         <Button variant="outline">
           <CalendarDays />
@@ -161,7 +169,10 @@ function WeekPicker({ state, today, label }: { state: CalState; today: string; l
                 <button
                   key={d}
                   type="button"
-                  onClick={() => router.push(calHref(state, { date: d }))}
+                  onClick={() => {
+                    setOpen(false)
+                    router.push(calHref(state, { date: d }))
+                  }}
                   className={cn(
                     "num m-0.5 grid h-8 place-items-center rounded-md text-[13px] hover:bg-muted",
                     !d.startsWith(month) && "text-muted-foreground/50",

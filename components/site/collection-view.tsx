@@ -13,18 +13,18 @@ export async function CollectionView({ lang, category }: { lang: Locale; categor
 
   return (
     <main>
-      <section className="bg-noir py-20 text-ivoire">
+      <section className="bg-noir py-12 text-ivoire md:py-20">
         <Wrap>
           <Kicker>{t.collections.kicker}</Kicker>
           <h1 className="mt-3.5 font-display text-[length:calc(56*var(--u))] leading-[1.05] font-semibold">
             {current ? pick(current, "name", lang) : t.collections.pageTitle}
           </h1>
-          <p className="mt-5 max-w-[560px] text-lg leading-relaxed text-ivoire/70">{t.collections.pageText}</p>
+          <p className="mt-5 max-w-[560px] text-base leading-relaxed sm:text-lg text-ivoire/70">{t.collections.pageText}</p>
         </Wrap>
       </section>
-      <section className="py-14">
+      <section className="py-8 md:py-14">
         <Wrap>
-          <nav className="mb-12 flex flex-wrap gap-2.5">
+          <nav className="mb-8 flex flex-wrap gap-2 md:mb-12 md:gap-2.5">
             <Chip href={`/${lang}/collections`} active={!current}>
               {t.common.allCollections}
             </Chip>

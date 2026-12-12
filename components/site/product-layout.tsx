@@ -34,9 +34,9 @@ export function ProductLayout({
 }) {
   return (
     <main>
-      <section className="py-14">
-        <Wrap className="grid grid-cols-[1.05fr_.95fr] items-start gap-16">
-          <div className="sticky top-[110px]">
+      <section className="py-8 md:py-14">
+        <Wrap className="grid items-start gap-8 md:gap-12 lg:grid-cols-[1.05fr_.95fr] lg:gap-16">
+          <div className="min-w-0 lg:sticky lg:top-[110px]">
             <Gallery photos={photos} alt={title} />
           </div>
           <div>
@@ -44,9 +44,9 @@ export function ProductLayout({
               <Arrow className="rotate-180 rtl:rotate-0" />
               <Kicker>{kicker}</Kicker>
             </Link>
-            <h1 className="mt-4 font-display text-[length:calc(52*var(--u))] leading-[1.05] font-semibold">{title}</h1>
+            <h1 className="mt-4 font-display text-[34px] sm:text-[length:calc(52*var(--u))] leading-[1.05] font-semibold">{title}</h1>
 
-            <div className="mt-6 flex items-end gap-8 border-b border-[#e4dac6] pb-6">
+            <div className="mt-6 flex flex-wrap items-end gap-x-8 gap-y-3 border-b border-[#e4dac6] pb-6">
               {price != null ? (
                 <div>
                   <small className="text-sm text-sourd">{t.common.from}</small>
@@ -63,12 +63,12 @@ export function ProductLayout({
             </div>
             <p className="mt-3 text-xs text-sourd">{t.outfit.rentalNote}</p>
 
-            {description && <p className="mt-6 text-[17px] leading-relaxed text-texte/85">{description}</p>}
+            {description && <p className="mt-6 text-base sm:text-[17px] leading-relaxed text-texte/85">{description}</p>}
 
             {includes.length > 0 && (
               <div className="mt-8">
                 <h2 className="mb-4 text-[13px] font-semibold tracking-[0.14em] text-or-sombre uppercase">{includesTitle}</h2>
-                <ul className="grid grid-cols-2 gap-x-6 gap-y-3 text-[15px]">
+                <ul className="grid gap-x-6 gap-y-3 text-[15px] sm:grid-cols-2">
                   {includes.map((item, i) => (
                     <li key={i} className="flex items-center gap-3">
                       <Check className="size-[18px] shrink-0 text-or" />

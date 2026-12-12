@@ -42,7 +42,7 @@ async function Dashboard({ searchParams }: { searchParams: Promise<Record<string
 
   return (
     <>
-      <div className="flex items-end justify-between">
+      <div className="flex flex-wrap items-end justify-between gap-3">
         <div>
           <h2 className="text-[22px] font-bold">{greeting(hour)} 👋</h2>
           <p className="mt-1 text-muted-foreground">هذا ما ينتظرك اليوم في المحل.</p>
@@ -50,7 +50,7 @@ async function Dashboard({ searchParams }: { searchParams: Promise<Record<string
         <PeriodPicker value={period} />
       </div>
 
-      <div className="grid grid-cols-4 gap-4">
+      <div className="grid grid-cols-2 gap-3 sm:gap-4 xl:grid-cols-4">
         <Stat hot label="طلبات جديدة" icon={Inbox} value={d.newOrders.length}>
           {waitingOverHour > 0 ? (
             <>
@@ -80,7 +80,7 @@ async function Dashboard({ searchParams }: { searchParams: Promise<Record<string
         </Stat>
       </div>
 
-      <div className="grid grid-cols-[1.55fr_1fr] items-start gap-4">
+      <div className="grid items-start gap-4 xl:grid-cols-[1.55fr_1fr]">
         <Card title="طلبات تنتظر ردك" count={d.newOrders.length} link={{ href: "/admin/orders", label: "كل الطلبات" }}>
           {d.newOrders.length === 0 ? (
             <Empty>لا توجد طلبات جديدة. ستظهر هنا فور وصولها من الموقع.</Empty>
@@ -137,19 +137,19 @@ function Stat({
   children: React.ReactNode
 }) {
   return (
-    <div className="rounded-xl border bg-card px-[18px] py-4">
-      <div className="flex items-center justify-between text-[13.5px] text-muted-foreground">
-        {label}
+    <div className="min-w-0 rounded-xl border bg-card px-3.5 py-3.5 sm:px-[18px] sm:py-4">
+      <div className="flex items-center justify-between gap-2 text-[13px] text-muted-foreground sm:text-[13.5px]">
+        <span className="min-w-0">{label}</span>
         <span
           className={cn(
-            "grid size-8 place-items-center rounded-lg bg-muted text-[#4a463f]",
+            "grid size-8 shrink-0 place-items-center rounded-lg bg-muted text-[#4a463f]",
             hot && "bg-[var(--gold-bg)] text-[var(--gold)]",
           )}
         >
           <Icon className="size-[18px] stroke-[1.75]" />
         </span>
       </div>
-      <b className="num mt-2.5 mb-1 block text-right text-[30px] font-semibold">{value}</b>
+      <b className="num mt-2.5 mb-1 block text-right text-[26px] font-semibold sm:text-[30px]">{value}</b>
       <small className="text-[12.5px] text-muted-foreground">{children}</small>
     </div>
   )
@@ -189,9 +189,9 @@ function Card({
 
 function NewOrderRow({ order: o, now }: { order: OrderRow; now: number }) {
   return (
-    <div className="flex items-center gap-3 border-b px-[18px] py-3 last:border-b-0">
+    <div className="flex flex-wrap items-center gap-3 border-b px-4 py-3 last:border-b-0 sm:px-[18px]">
       <Thumb url={o.thumbUrl} className="h-[52px] w-11 rounded-lg" />
-      <div className="min-w-0 flex-1">
+      <div className="min-w-0 flex-1 basis-48">
         <Link href={`/admin/orders/${o.id}`} className="text-sm font-bold hover:underline">{o.customer_name}</Link>{" "}
         <span className="text-[11.5px] text-muted-foreground">· {timeAgoAr(o.created_at, now)}</span>
         <div className="mt-[3px] flex flex-wrap gap-3 text-[12.5px] text-muted-foreground">
@@ -228,7 +228,7 @@ function TodayItem({ order: o, kind, done }: { order: OrderRow; kind: "pickup" |
   return (
     <div className="flex items-center gap-[11px] py-2">
       <TodayCheck id={o.id} kind={kind} done={done} />
-      <div className="flex-1">
+      <div className="min-w-0 flex-1">
         <b className={cn("text-[13.5px] font-medium", done && "text-muted-foreground line-through")}>{o.customer_name}</b>
         <small className="block text-xs text-muted-foreground">
           {o.title}
@@ -248,7 +248,7 @@ function DashboardSkeleton() {
   return (
     <div className="grid gap-5">
       <Skeleton className="h-14 w-72" />
-      <div className="grid grid-cols-4 gap-4">
+      <div className="grid grid-cols-2 gap-3 sm:gap-4 xl:grid-cols-4">
         {Array.from({ length: 4 }, (_, i) => (
           <Skeleton key={i} className="h-[126px]" />
         ))}

@@ -6,27 +6,31 @@ import { createClient } from "@/lib/supabase/server"
 import { longDateAr } from "@/lib/format"
 import { PageTitle } from "@/components/admin/shell/nav"
 import { AdminSearch } from "@/components/admin/shell/search"
+import { SidebarToggle } from "@/components/admin/shell/sidebar-toggle"
 
 export function Topbar() {
   return (
-    <header className="sticky top-0 z-20 flex h-16 items-center gap-3.5 border-b bg-card px-7">
-      <Suspense fallback={<h1 className="text-lg font-bold">لوحة التحكم</h1>}>
+    <header className="sticky top-0 z-20 flex h-16 items-center gap-2 border-b bg-card px-3 sm:gap-3.5 sm:px-5 lg:px-7">
+      <SidebarToggle />
+      <Suspense fallback={<h1 className="truncate text-lg font-bold">لوحة التحكم</h1>}>
         <PageTitle />
       </Suspense>
       <Suspense>
         <Today />
       </Suspense>
-      <div className="ms-auto flex items-center gap-3.5">
+      <div className="ms-auto flex shrink-0 items-center gap-2 sm:gap-3.5">
         <AdminSearch />
         <Suspense fallback={<BellLink />}>
           <OrdersBell />
         </Suspense>
         <Link
           href="/admin/outfits/new"
-          className="inline-flex h-[38px] items-center gap-[7px] rounded-[9px] bg-[var(--noir)] px-3.5 text-[13.5px] font-bold text-white hover:bg-[var(--noir)]/90"
+          title="إضافة لباس"
+          aria-label="إضافة لباس"
+          className="inline-flex h-[38px] items-center gap-[7px] rounded-[9px] bg-[var(--noir)] px-[10px] text-[13.5px] font-bold whitespace-nowrap text-white hover:bg-[var(--noir)]/90 sm:px-3.5"
         >
           <Plus className="size-[18px]" />
-          إضافة لباس
+          <span className="hidden sm:inline">إضافة لباس</span>
         </Link>
       </div>
     </header>
@@ -35,7 +39,7 @@ export function Topbar() {
 
 async function Today() {
   await io()
-  return <span className="text-[13px] text-muted-foreground">{longDateAr()}</span>
+  return <span className="hidden text-[13px] whitespace-nowrap text-muted-foreground xl:inline">{longDateAr()}</span>
 }
 
 async function OrdersBell() {

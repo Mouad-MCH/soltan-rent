@@ -11,10 +11,10 @@ export function Gallery({ photos, alt }: { photos: string[]; alt: string }) {
   return (
     <div className="grid gap-3">
       <div className="relative aspect-[4/5] overflow-hidden bg-ivoire-2">
-        <Image src={photos[active]} alt={alt} fill priority sizes="600px" className="object-cover" />
+        <Image src={photos[active]} alt={alt} fill priority sizes="(min-width: 1024px) 600px, 100vw" className="object-cover" />
       </div>
       {photos.length > 1 && (
-        <div className="grid grid-cols-6 gap-3">
+        <div className="grid grid-cols-5 gap-2 sm:grid-cols-6 sm:gap-3">
           {photos.map((src, i) => (
             <button
               key={src}

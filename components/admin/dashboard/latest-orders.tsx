@@ -34,9 +34,9 @@ export function LatestOrders({ orders }: { orders: LatestOrder[] }) {
 
   return (
     <div className="overflow-hidden rounded-xl border bg-card">
-      <div className="flex items-center gap-2 border-b px-[18px] py-3.5">
+      <div className="flex flex-wrap items-center gap-2 border-b px-[18px] py-3.5">
         <h3 className="text-[15px] font-bold">آخر الطلبات</h3>
-        <div className="ms-auto flex gap-1.5" role="tablist">
+        <div className="ms-auto flex flex-wrap gap-1.5" role="tablist">
           {TABS.map((t) => (
             <button
               key={t.key}

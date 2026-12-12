@@ -3,6 +3,7 @@ import { Inter, Tajawal } from "next/font/google"
 import { Direction } from "radix-ui"
 import { Toaster } from "@/components/ui/sonner"
 import { TooltipProvider } from "@/components/ui/tooltip"
+import { SIDEBAR_INIT } from "@/components/admin/shell/sidebar-init"
 import "../globals.css"
 
 const tajawal = Tajawal({
@@ -20,7 +21,10 @@ export const metadata: Metadata = {
 
 export default function AdminRootLayout({ children }: LayoutProps<"/admin">) {
   return (
-    <html lang="ar" dir="rtl" className={`${tajawal.variable} ${inter.variable} h-full antialiased`}>
+    <html lang="ar" dir="rtl" className={`${tajawal.variable} ${inter.variable} h-full antialiased`} suppressHydrationWarning>
+      <head>
+        <script dangerouslySetInnerHTML={{ __html: SIDEBAR_INIT }} />
+      </head>
       <body className="admin-theme min-h-full bg-background font-sans text-foreground">
         <Direction.Provider dir="rtl">
           <TooltipProvider>{children}</TooltipProvider>

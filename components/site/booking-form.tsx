@@ -41,7 +41,7 @@ export function BookingForm({ kind, id, sizes, t, window: range }: Props) {
 
   if (state?.ok) {
     return (
-      <div className="grid justify-items-center gap-4 border border-or/50 bg-white p-8 text-center">
+      <div className="grid justify-items-center gap-4 border border-or/50 bg-white p-6 text-center sm:p-8">
         <CheckCircle2 className="size-12 stroke-[1.4] text-or-sombre" />
         <h3 className="font-display text-2xl font-semibold">{t.successTitle}</h3>
         <p className="text-[15px] leading-relaxed text-sourd">{t.successText.replace("{number}", String(state.number))}</p>
@@ -75,7 +75,7 @@ export function BookingForm({ kind, id, sizes, t, window: range }: Props) {
   const error = state && !state.ok ? t.errors[state.error] : null
 
   return (
-    <form key={formKey} action={action} className="grid gap-5 border border-[#e4dac6] bg-white p-7">
+    <form key={formKey} action={action} className="grid gap-5 border border-[#e4dac6] bg-white p-5 sm:p-7">
       <input type="hidden" name="kind" value={kind} />
       <input type="hidden" name="id" value={id} />
       <input type="hidden" name="size" value={size} />
@@ -152,7 +152,7 @@ export function BookingForm({ kind, id, sizes, t, window: range }: Props) {
         </fieldset>
       )}
 
-      <div className="grid grid-cols-2 gap-4">
+      <div className="grid gap-4 sm:grid-cols-2">
         <div>
           <label htmlFor="name" className={label}>
             {t.name}

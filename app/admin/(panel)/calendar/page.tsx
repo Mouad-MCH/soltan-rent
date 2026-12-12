@@ -68,15 +68,18 @@ async function Calendar({ searchParams }: { searchParams: PageProps<"/admin/cale
     <>
       <PageHeader
         title="الرزنامة"
-        description={`${state.view === "week" ? "هذا الأسبوع" : "هذا الشهر"}: ${summary || "لا شيء معروض"}. الطلبات غير المؤكدة تظهر بإطار متقطع.`}
+        description={`${state.view === "week" ? "في هذا الأسبوع" : "في هذا الشهر"}: ${summary || "لا شيء معروض"}. الطلبات غير المؤكدة تظهر بإطار متقطع.`}
       />
       <div className="overflow-hidden rounded-xl border bg-card">
         <CalendarToolbar state={state} today={today} range={range} />
-        {state.view === "week" ? (
-          <WeekView state={state} days={range.weeks[0]} today={today} events={events} />
-        ) : (
-          <MonthView state={state} weeks={range.weeks} today={today} events={events} />
-        )}
+        <div className="hidden lg:block">
+          {state.view === "week" ? (
+            <WeekView state={state} days={range.weeks[0]} today={today} events={events} />
+          ) : (
+            <MonthView state={state} weeks={range.weeks} today={today} events={events} />
+          )}
+        </div>
+        <AgendaView state={state} days={range.weeks.flat()} today={today} events={events} />
       </div>
       <OrderSheet open={!!state.order} closeHref={calHref(state)}>
         {state.order && (
@@ -94,7 +97,7 @@ function WeekView({ state, days, today, events }: { state: CalState; days: strin
   const grid = "grid grid-cols-[104px_repeat(7,minmax(0,1fr))]"
   return (
     <div className="overflow-x-auto">
-      <div className="min-w-[980px]">
+      <div className="min-w-[860px]">
         <div className={cn(grid, "border-b")}>
           <div className="flex items-center justify-center gap-1">
             <NavArrow href={calHref(state, { date: addDays(days[0], -7) })} label="الأسبوع السابق" icon={ChevronRight} />
@@ -152,9 +155,9 @@ function EventCard({ event: { kind, order: o }, href, active }: { event: Calenda
         <span className="truncate text-[12.5px] font-semibold">{o.customer_name}</span>
         <span className="num ms-auto text-[11px] text-muted-foreground">#{o.number}</span>
       </div>
-      <div className="mt-1 truncate text-[11.5px] text-muted-foreground">
-        {o.title}
-        {o.size ? <span className="num"> · {o.size}</span> : null}
+      <div className="mt-1 flex items-center gap-1.5 text-[11.5px] text-muted-foreground">
+        <span className="min-w-0 truncate">{o.title}</span>
+        {o.size && <span className="num ms-auto shrink-0 rounded border px-1 text-[10.5px] text-foreground">{o.size}</span>}
       </div>
       {pending && <div className="mt-1 text-[10.5px] font-bold text-[#2F5FD0]">بانتظار التأكيد</div>}
     </Link>
@@ -167,7 +170,7 @@ function MonthView({ state, weeks, today, events }: { state: CalState; weeks: st
   const month = state.date.slice(0, 7)
   return (
     <div className="overflow-x-auto">
-      <div className="min-w-[980px]">
+      <div className="min-w-[860px]">
         <div className="grid grid-cols-7 border-b">
           {WEEKDAYS_AR.map((w, i) => (
             <div key={w} className={cn("flex items-center px-3.5 py-3 text-[13px] font-semibold text-muted-foreground", i > 0 && "border-s")}>
@@ -224,6 +227,56 @@ function MonthView({ state, weeks, today, events }: { state: CalState; weeks: st
           })}
         </div>
       </div>
+    </div>
+  )
+}
+
+/** Below 1024px: the days as a list instead of a grid. Month view lists only days with events. */
+function AgendaView({ state, days, today, events }: { state: CalState; days: string[]; today: string; events: Map<string, CalendarEvent[]> }) {
+  const month = state.date.slice(0, 7)
+  const week = state.view === "week"
+  const shown = week ? days : days.filter((d) => d.startsWith(month) && (events.get(d)?.length ?? 0) > 0)
+  const prev = week ? addDays(days[0], -7) : `${shiftMonth(month, -1)}-01`
+  const next = week ? addDays(days[0], 7) : `${shiftMonth(month, 1)}-01`
+  return (
+    <div className="lg:hidden">
+      <div className="flex items-center justify-between border-b px-2 py-1.5">
+        <NavArrow href={calHref(state, { date: prev })} label={week ? "الأسبوع السابق" : "الشهر السابق"} icon={ChevronRight} />
+        <span className="text-[13px] font-semibold text-muted-foreground">{week ? "أيام الأسبوع" : "أيام فيها مواعيد"}</span>
+        <NavArrow href={calHref(state, { date: next })} label={week ? "الأسبوع التالي" : "الشهر التالي"} icon={ChevronLeft} />
+      </div>
+      {shown.length === 0 && <p className="p-10 text-center text-sm text-muted-foreground">لا مواعيد في هذا الشهر.</p>}
+      {shown.map((d) => {
+        const list = events.get(d) ?? []
+        const weekday = WEEKDAYS_AR[(days.indexOf(d) % 7 + 7) % 7]
+        return (
+          <section key={d} className={cn("border-b px-4 py-3 last:border-b-0", d === today && "bg-[var(--gold-bg)]/40")}>
+            <h3 className="mb-2 flex items-center gap-2 text-[13.5px] font-semibold">
+              <span className={cn("num text-lg", d === today && "text-[var(--gold)]")}>{Number(d.slice(8))}</span>
+              <span className="text-muted-foreground">{weekday}</span>
+              {d === today && <span className="rounded-full bg-[var(--noir)] px-2 py-px text-[10.5px] font-bold text-white">اليوم</span>}
+            </h3>
+            {list.length === 0 ? (
+              <p className="text-xs text-muted-foreground">لا شيء.</p>
+            ) : (
+              <div className="grid gap-2 sm:grid-cols-2">
+                {list.map((e) => {
+                  const Icon = KIND[e.kind].icon
+                  return (
+                    <div key={`${e.kind}-${e.order.id}`}>
+                      <span className="mb-1 flex items-center gap-1 text-[11.5px] text-muted-foreground">
+                        <Icon className="size-3.5" />
+                        {KIND[e.kind].label}
+                      </span>
+                      <EventCard event={e} href={calHref(state, { order: e.order.id })} active={state.order === e.order.id} />
+                    </div>
+                  )
+                })}
+              </div>
+            )}
+          </section>
+        )
+      })}
     </div>
   )
 }
