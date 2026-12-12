@@ -2,7 +2,7 @@
 
 import Link from "next/link"
 import { usePathname } from "next/navigation"
-import { CalendarDays, Inbox, LayoutDashboard, Settings, Shirt, type LucideIcon } from "lucide-react"
+import { CalendarDays, Gift, Inbox, LayoutDashboard, Settings, Shirt, type LucideIcon } from "lucide-react"
 import { cn } from "@/lib/utils"
 
 type NavItem = { href: string; label: string; icon: LucideIcon; badge?: "orders"; soon?: boolean }
@@ -11,6 +11,7 @@ export const NAV_ITEMS: NavItem[] = [
   { href: "/admin", label: "الرئيسية", icon: LayoutDashboard },
   { href: "/admin/orders", label: "الطلبات", icon: Inbox, badge: "orders" },
   { href: "/admin/outfits", label: "الملابس", icon: Shirt },
+  { href: "/admin/packs", label: "الباقات", icon: Gift },
   { href: "/admin/calendar", label: "الرزنامة", icon: CalendarDays, soon: true },
   { href: "/admin/settings", label: "الإعدادات", icon: Settings },
 ]
